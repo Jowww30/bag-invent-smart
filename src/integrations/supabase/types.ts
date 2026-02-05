@@ -14,36 +14,6 @@ export type Database = {
   }
   public: {
     Tables: {
-      otp_codes: {
-        Row: {
-          code: string
-          created_at: string
-          email: string
-          expires_at: string
-          id: string
-          used: boolean | null
-          user_id: string
-        }
-        Insert: {
-          code: string
-          created_at?: string
-          email: string
-          expires_at: string
-          id?: string
-          used?: boolean | null
-          user_id: string
-        }
-        Update: {
-          code?: string
-          created_at?: string
-          email?: string
-          expires_at?: string
-          id?: string
-          used?: boolean | null
-          user_id?: string
-        }
-        Relationships: []
-      }
       profiles: {
         Row: {
           company_name: string
@@ -82,7 +52,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      cleanup_expired_otp_codes: { Args: never; Returns: undefined }
+      [_ in never]: never
     }
     Enums: {
       [_ in never]: never
