@@ -6,8 +6,10 @@ import { Link, useLocation } from "react-router-dom";
    BarChart3,
    Brain,
   Store,
+  LogOut,
  } from "lucide-react";
  import { cn } from "@/lib/utils";
+import { useAuthContext } from "@/contexts/AuthContext";
  
  const navItems = [
    { name: "Dashboard", path: "/", icon: LayoutDashboard },
@@ -19,6 +21,13 @@ import { Link, useLocation } from "react-router-dom";
  
  export function Sidebar() {
    const location = useLocation();
+  const { profile, signOut } = useAuthContext();
+
+  // Parse company name for display
+  const companyName = profile?.company_name || "Your Company";
+  const nameParts = companyName.split(" ");
+  const line1 = nameParts.slice(0, Math.ceil(nameParts.length / 2)).join(" ");
+  const line2 = nameParts.slice(Math.ceil(nameParts.length / 2)).join(" ");
  
    return (
      <aside
@@ -31,8 +40,8 @@ import { Link, useLocation } from "react-router-dom";
             <Store className="w-6 h-6 text-primary-foreground" />
            </div>
           <div>
-            <h1 className="text-foreground font-semibold text-sm leading-tight">Walang Consumer</h1>
-            <h2 className="text-foreground font-semibold text-sm leading-tight">Goods Trading</h2>
+            <h1 className="text-foreground font-semibold text-sm leading-tight">{line1}</h1>
+            {line2 && <h2 className="text-foreground font-semibold text-sm leading-tight">{line2}</h2>}
             <p className="text-[10px] text-muted-foreground mt-0.5">Since 2020</p>
           </div>
          </div>
@@ -64,6 +73,17 @@ import { Link, useLocation } from "react-router-dom";
            );
          })}
        </nav>
+
+      {/* Logout */}
+      <div className="p-3 border-t border-[#333]">
+        <button
+          onClick={signOut}
+          className="flex items-center gap-3 px-4 py-2.5 rounded-md text-sm font-medium text-[#888] hover:text-foreground hover:bg-[#2a2a2a] w-full transition-all duration-200"
+        >
+          <LogOut className="w-4 h-4" />
+          <span>Log out</span>
+        </button>
+      </div>
      </aside>
    );
  }
