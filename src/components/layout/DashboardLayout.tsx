@@ -1,5 +1,4 @@
  import { Sidebar } from "./Sidebar";
- import { cn } from "@/lib/utils";
  
  interface DashboardLayoutProps {
    children: React.ReactNode;
@@ -9,7 +8,7 @@
    return (
      <div className="min-h-screen bg-background">
        <Sidebar />
-       <main className="ml-64 min-h-screen p-6 transition-all duration-300">
+      <main className="ml-56 min-h-screen p-6">
          {children}
        </main>
      </div>
