@@ -1,5 +1,5 @@
  import { useState } from "react";
- import { Link, useNavigate, useLocation } from "react-router-dom";
+ import { Link, useNavigate } from "react-router-dom";
  import { Store, Eye, EyeOff } from "lucide-react";
  import { Button } from "@/components/ui/button";
  import { Input } from "@/components/ui/input";
@@ -9,16 +9,12 @@
  
  export default function Auth() {
    const navigate = useNavigate();
-   const location = useLocation();
    const [isLoading, setIsLoading] = useState(false);
    const [showPassword, setShowPassword] = useState(false);
    const [formData, setFormData] = useState({
      email: "",
      password: "",
    });
- 
-   // Check if user came back from OTP and should skip it
-   const skipOTP = location.state?.skipOTP;
  
    const handleSubmit = async (e: React.FormEvent) => {
      e.preventDefault();
@@ -32,29 +28,8 @@
  
        if (error) throw error;
  
-       if (skipOTP) {
-         toast.success("Welcome back!");
-         navigate("/");
-         return;
-       }
- 
-       // Send OTP for verification
-       const { error: otpError } = await supabase.functions.invoke("send-otp", {
-         body: { email: formData.email, userId: data.user.id },
-       });
- 
-       if (otpError) {
-         console.error("OTP error:", otpError);
-         // If OTP fails, still allow login but log the error
-         toast.success("Welcome back!");
-         navigate("/");
-         return;
-       }
- 
-       toast.success("Verification code sent to your email");
-       navigate("/verify-otp", {
-         state: { email: formData.email, userId: data.user.id },
-       });
+       toast.success("Welcome back!");
+       navigate("/");
      } catch (error: any) {
        toast.error(error.message || "Failed to sign in");
      } finally {
