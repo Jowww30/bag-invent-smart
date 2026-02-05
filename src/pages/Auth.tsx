@@ -97,9 +97,9 @@
          </form>
  
          <div className="flex justify-between mt-6">
-           <button className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+           <Link to="/forgot-password" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
              Forgot password?
-           </button>
+           </Link>
            <Link to="/signup" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
              Sign up
            </Link>
