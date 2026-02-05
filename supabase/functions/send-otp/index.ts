@@ -21,7 +21,7 @@
        "Content-Type": "application/json",
      },
      body: JSON.stringify({
-       from: "BAG-INVENT <onboarding@resend.dev>",
+      from: "BAG-INVENT <noreply@baginvent.com>",
        to: [to],
        subject,
        html,
