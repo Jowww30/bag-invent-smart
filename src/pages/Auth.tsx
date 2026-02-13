@@ -21,15 +21,26 @@
      setIsLoading(true);
  
      try {
-       const { data, error } = await supabase.auth.signInWithPassword({
-         email: formData.email,
-         password: formData.password,
-       });
- 
-       if (error) throw error;
- 
-       toast.success("Welcome back!");
-       navigate("/");
+      const { data, error } = await supabase.auth.signInWithPassword({
+        email: formData.email,
+        password: formData.password,
+      });
+
+      if (error) throw error;
+
+      // Send OTP for 2FA verification
+      const { data: otpData, error: otpError } = await supabase.functions.invoke("send-otp", {
+        body: { email: formData.email, userId: data.user.id },
+      });
+
+      if (otpError || !otpData?.success) {
+        toast.error("Failed to send verification code");
+        await supabase.auth.signOut();
+        return;
+      }
+
+      toast.success("Verification code sent to your email!");
+      navigate("/verify-otp", { state: { email: formData.email, userId: data.user.id } });
      } catch (error: any) {
        toast.error(error.message || "Failed to sign in");
      } finally {
