@@ -20,32 +20,34 @@
      e.preventDefault();
      setIsLoading(true);
  
-     try {
-      const { data, error } = await supabase.auth.signInWithPassword({
-        email: formData.email,
-        password: formData.password,
-      });
+      try {
+        // Step 1: Verify password credentials
+        const { error } = await supabase.auth.signInWithPassword({
+          email: formData.email,
+          password: formData.password,
+        });
 
-      if (error) throw error;
+        if (error) throw error;
 
-      // Send OTP for 2FA verification
-      const { data: otpData, error: otpError } = await supabase.functions.invoke("send-otp", {
-        body: { email: formData.email, userId: data.user.id },
-      });
-
-      if (otpError || !otpData?.success) {
-        toast.error("Failed to send verification code");
+        // Step 2: Sign out and send OTP via Supabase's built-in email
         await supabase.auth.signOut();
-        return;
-      }
 
-      toast.success("Verification code sent to your email!");
-      navigate("/verify-otp", { state: { email: formData.email, userId: data.user.id } });
-     } catch (error: any) {
-       toast.error(error.message || "Failed to sign in");
-     } finally {
-       setIsLoading(false);
-     }
+        const { error: otpError } = await supabase.auth.signInWithOtp({
+          email: formData.email,
+        });
+
+        if (otpError) {
+          toast.error("Failed to send verification code");
+          return;
+        }
+
+        toast.success("Verification code sent to your email!");
+        navigate("/verify-otp", { state: { email: formData.email } });
+      } catch (error: any) {
+        toast.error(error.message || "Failed to sign in");
+      } finally {
+        setIsLoading(false);
+      }
    };
  
    return (
