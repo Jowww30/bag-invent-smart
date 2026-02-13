@@ -15,13 +15,12 @@ export default function VerifyOTP() {
   const [countdown, setCountdown] = useState(0);
 
   const email = location.state?.email;
-  const userId = location.state?.userId;
 
   useEffect(() => {
-    if (!email || !userId) {
+    if (!email) {
       navigate("/auth", { replace: true });
     }
-  }, [email, userId, navigate]);
+  }, [email, navigate]);
 
   useEffect(() => {
     if (countdown > 0) {
@@ -38,17 +37,19 @@ export default function VerifyOTP() {
 
     setIsVerifying(true);
     try {
-      const { data, error } = await supabase.functions.invoke("verify-otp", {
-        body: { email, code, userId },
+      const { data, error } = await supabase.auth.verifyOtp({
+        email,
+        token: code,
+        type: "email",
       });
 
-      if (error || !data?.success) {
-        toast.error(data?.error || "Invalid or expired code");
+      if (error) {
+        toast.error(error.message || "Invalid or expired code");
         return;
       }
 
       toast.success("Verified successfully!");
-      sessionStorage.setItem(`otp_verified_${userId}`, "true");
+      sessionStorage.setItem(`otp_verified_${data.user?.id}`, "true");
       navigate("/", { replace: true });
     } catch {
       toast.error("Verification failed. Please try again.");
@@ -60,11 +61,9 @@ export default function VerifyOTP() {
   const handleResend = async () => {
     setIsResending(true);
     try {
-      const { data, error } = await supabase.functions.invoke("send-otp", {
-        body: { email, userId },
-      });
+      const { error } = await supabase.auth.signInWithOtp({ email });
 
-      if (error || !data?.success) {
+      if (error) {
         toast.error("Failed to resend code");
         return;
       }
@@ -79,7 +78,7 @@ export default function VerifyOTP() {
     }
   };
 
-  if (!email || !userId) return null;
+  if (!email) return null;
 
   return (
     <div className="min-h-screen bg-background flex flex-col items-center justify-center p-4">
