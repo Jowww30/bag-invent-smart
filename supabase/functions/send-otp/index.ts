@@ -70,7 +70,7 @@ Deno.serve(async (req) => {
         Authorization: `Bearer ${resendKey}`,
       },
       body: JSON.stringify({
-        from: "BAG-INVENT <noreply@baginvent.com>",
+        from: "BAG-INVENT <onboarding@resend.dev>",
         to: [email],
         subject: "Your BAG-INVENT Login Code",
         html: `
