@@ -47,32 +47,24 @@
      setIsLoading(true);
  
      try {
-       // Sign up the user
-       const { data: authData, error: authError } = await supabase.auth.signUp({
-         email: formData.email,
-         password: formData.password,
-         options: {
-           emailRedirectTo: window.location.origin,
-         },
-       });
- 
-       if (authError) throw authError;
- 
-       if (authData.user) {
-         // Create profile with company info
-         const { error: profileError } = await supabase.from("profiles").insert({
-           user_id: authData.user.id,
-           company_name: formData.companyName,
-           first_name: formData.firstName,
-           last_name: formData.lastName,
-           phone_number: formData.phoneNumber,
-         });
- 
-         if (profileError) throw profileError;
-       }
- 
-       toast.success("Account created! Please check your email to verify your account.");
-       navigate("/auth");
+      // Sign up the user with metadata (trigger auto-creates profile)
+        const { error: authError } = await supabase.auth.signUp({
+          email: formData.email,
+          password: formData.password,
+          options: {
+            data: {
+              company_name: formData.companyName,
+              first_name: formData.firstName,
+              last_name: formData.lastName,
+              phone_number: formData.phoneNumber,
+            },
+          },
+        });
+
+        if (authError) throw authError;
+
+        toast.success("Account created successfully!");
+        navigate("/auth");
      } catch (error: any) {
        toast.error(error.message || "Failed to create account");
      } finally {
