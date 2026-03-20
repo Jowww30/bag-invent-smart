@@ -17,11 +17,5 @@ export function ProtectedRoute({ children }: { children: React.ReactNode }) {
     return <Navigate to="/auth" replace />;
   }
 
-  // Check if user has completed OTP verification this session
-  const otpVerified = sessionStorage.getItem(`otp_verified_${user.id}`);
-  if (!otpVerified) {
-    return <Navigate to="/auth" replace />;
-  }
-
   return <>{children}</>;
 }
