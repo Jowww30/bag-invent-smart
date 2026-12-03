@@ -65,7 +65,11 @@ const AlertDialogDescription = React.forwardRef<
   React.ElementRef<typeof AlertDialogPrimitive.Description>,
   React.ComponentPropsWithoutRef<typeof AlertDialogPrimitive.Description>
 >(({ className, ...props }, ref) => (
+<<<<<<< HEAD
   <AlertDialogPrimitive.Description ref={ref} className={cn("text-sm text-gray-300", className)} {...props} />
+=======
+  <AlertDialogPrimitive.Description ref={ref} className={cn("text-sm text-muted-foreground", className)} {...props} />
+>>>>>>> d3b0dea0e894a87b4f42abd9e09c982def394129
 ));
 AlertDialogDescription.displayName = AlertDialogPrimitive.Description.displayName;
 

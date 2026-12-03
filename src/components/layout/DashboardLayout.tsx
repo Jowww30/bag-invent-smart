@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import { Sidebar } from "./Sidebar";
 import { NotificationMenu } from "./NotificationMenu";
 
@@ -26,3 +27,21 @@ export function DashboardLayout({ children, pageLabel }: DashboardLayoutProps) {
     </div>
   );
 }
+=======
+ import { Sidebar } from "./Sidebar";
+ 
+ interface DashboardLayoutProps {
+   children: React.ReactNode;
+ }
+ 
+ export function DashboardLayout({ children }: DashboardLayoutProps) {
+   return (
+     <div className="min-h-screen bg-background">
+       <Sidebar />
+      <main className="ml-56 min-h-screen p-6">
+         {children}
+       </main>
+     </div>
+   );
+ }
+>>>>>>> d3b0dea0e894a87b4f42abd9e09c982def394129

@@ -1,4 +1,8 @@
 {
+<<<<<<< HEAD
+=======
+  "$schema": "https://ui.shadcn.com/schema.json",
+>>>>>>> d3b0dea0e894a87b4f42abd9e09c982def394129
   "style": "default",
   "rsc": false,
   "tsx": true,

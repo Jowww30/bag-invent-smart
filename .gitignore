@@ -7,6 +7,7 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
+<<<<<<< HEAD
 # Dependencies and build output
 node_modules
 dist
@@ -23,6 +24,12 @@ coverage
 supabase/.temp/
 supabase/.branches/
 supabase/.secrets
+=======
+node_modules
+dist
+dist-ssr
+*.local
+>>>>>>> d3b0dea0e894a87b4f42abd9e09c982def394129
 
 # Editor directories and files
 .vscode/*

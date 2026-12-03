@@ -1,8 +1,16 @@
+<<<<<<< HEAD
 import { Navigate } from "react-router-dom";
+=======
+import { Navigate, useLocation } from "react-router-dom";
+>>>>>>> d3b0dea0e894a87b4f42abd9e09c982def394129
 import { useAuthContext } from "@/contexts/AuthContext";
 
 export function ProtectedRoute({ children }: { children: React.ReactNode }) {
   const { user, loading } = useAuthContext();
+<<<<<<< HEAD
+=======
+  const location = useLocation();
+>>>>>>> d3b0dea0e894a87b4f42abd9e09c982def394129
 
   if (loading) {
     return (
@@ -17,4 +25,8 @@ export function ProtectedRoute({ children }: { children: React.ReactNode }) {
   }
 
   return <>{children}</>;
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> d3b0dea0e894a87b4f42abd9e09c982def394129

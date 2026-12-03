@@ -46,55 +46,77 @@ export type Database = {
       }
       products: {
         Row: {
+<<<<<<< HEAD
           archived_at: string | null
           archive_reason: string | null
           restore_comment: string | null
+=======
+>>>>>>> d3b0dea0e894a87b4f42abd9e09c982def394129
           category: string
           created_at: string
           expiry_date: string | null
           id: string
           name: string
+<<<<<<< HEAD
           product_code: string
           quantity: number
           stock_unit: string
+=======
+          quantity: number
+>>>>>>> d3b0dea0e894a87b4f42abd9e09c982def394129
           status: string
           updated_at: string
           user_id: string
         }
         Insert: {
+<<<<<<< HEAD
           archived_at?: string | null
           archive_reason?: string | null
           restore_comment?: string | null
+=======
+>>>>>>> d3b0dea0e894a87b4f42abd9e09c982def394129
           category?: string
           created_at?: string
           expiry_date?: string | null
           id?: string
           name: string
+<<<<<<< HEAD
           product_code?: string
           quantity?: number
           stock_unit?: string
+=======
+          quantity?: number
+>>>>>>> d3b0dea0e894a87b4f42abd9e09c982def394129
           status?: string
           updated_at?: string
           user_id: string
         }
         Update: {
+<<<<<<< HEAD
           archived_at?: string | null
           archive_reason?: string | null
           restore_comment?: string | null
+=======
+>>>>>>> d3b0dea0e894a87b4f42abd9e09c982def394129
           category?: string
           created_at?: string
           expiry_date?: string | null
           id?: string
           name?: string
+<<<<<<< HEAD
           product_code?: string
           quantity?: number
           stock_unit?: string
+=======
+          quantity?: number
+>>>>>>> d3b0dea0e894a87b4f42abd9e09c982def394129
           status?: string
           updated_at?: string
           user_id?: string
         }
         Relationships: []
       }
+<<<<<<< HEAD
       transactions: {
         Row: {
           amount: number
@@ -148,6 +170,8 @@ export type Database = {
           },
         ]
       }
+=======
+>>>>>>> d3b0dea0e894a87b4f42abd9e09c982def394129
       profiles: {
         Row: {
           company_name: string

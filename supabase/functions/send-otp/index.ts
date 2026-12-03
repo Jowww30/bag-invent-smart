@@ -1,6 +1,10 @@
+<<<<<<< HEAD
 /// <reference path="../_shared/deno-globals.d.ts" />
 /// <reference path="../_shared/supabase-imports.d.ts" />
 import { createClient } from "npm:@supabase/supabase-js@2";
+=======
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+>>>>>>> d3b0dea0e894a87b4f42abd9e09c982def394129
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -11,6 +15,7 @@ const corsHeaders = {
 function generateOTP(): string {
   const digits = "0123456789";
   let otp = "";
+<<<<<<< HEAD
 
   for (let i = 0; i < 6; i++) {
     otp += digits[Math.floor(Math.random() * 10)];
@@ -53,11 +58,21 @@ const getResendMessage = async (response: Response) => {
 };
 
 Deno.serve(async (req: Request) => {
+=======
+  for (let i = 0; i < 6; i++) {
+    otp += digits[Math.floor(Math.random() * 10)];
+  }
+  return otp;
+}
+
+Deno.serve(async (req) => {
+>>>>>>> d3b0dea0e894a87b4f42abd9e09c982def394129
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
   }
 
   try {
+<<<<<<< HEAD
     const { email, purpose, userId } = await req.json();
 
     if (!email || !userId) {
@@ -74,11 +89,20 @@ Deno.serve(async (req: Request) => {
           status: 400,
           headers: { ...corsHeaders, "Content-Type": "application/json" },
         },
+=======
+    const { email, userId } = await req.json();
+
+    if (!email || !userId) {
+      return new Response(
+        JSON.stringify({ error: "Email and userId are required" }),
+        { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+>>>>>>> d3b0dea0e894a87b4f42abd9e09c982def394129
       );
     }
 
     const supabaseAdmin = createClient(
       Deno.env.get("SUPABASE_URL")!,
+<<<<<<< HEAD
       Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
     );
 
@@ -87,6 +111,21 @@ Deno.serve(async (req: Request) => {
     const code = generateOTP();
     const expiresAt = new Date(Date.now() + 5 * 60 * 1000).toISOString();
 
+=======
+      Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!
+    );
+
+    // Clean up old codes for this user
+    await supabaseAdmin
+      .from("otp_codes")
+      .delete()
+      .eq("user_id", userId);
+
+    const code = generateOTP();
+    const expiresAt = new Date(Date.now() + 5 * 60 * 1000).toISOString(); // 5 minutes
+
+    // Store OTP
+>>>>>>> d3b0dea0e894a87b4f42abd9e09c982def394129
     const { error: insertError } = await supabaseAdmin.from("otp_codes").insert({
       user_id: userId,
       email,
@@ -97,6 +136,7 @@ Deno.serve(async (req: Request) => {
 
     if (insertError) {
       console.error("Insert error:", insertError);
+<<<<<<< HEAD
       return new Response(JSON.stringify({ error: "Failed to create OTP" }), {
         status: 500,
         headers: { ...corsHeaders, "Content-Type": "application/json" },
@@ -120,6 +160,16 @@ Deno.serve(async (req: Request) => {
     const resendFrom = Deno.env.get("RESEND_FROM_EMAIL") ??
       "BAG-INVENT <onboarding@resend.dev>";
 
+=======
+      return new Response(
+        JSON.stringify({ error: "Failed to create OTP" }),
+        { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+      );
+    }
+
+    // Send email via Resend
+    const resendKey = Deno.env.get("RESEND_API_KEY");
+>>>>>>> d3b0dea0e894a87b4f42abd9e09c982def394129
     const emailRes = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: {
@@ -127,14 +177,31 @@ Deno.serve(async (req: Request) => {
         Authorization: `Bearer ${resendKey}`,
       },
       body: JSON.stringify({
+<<<<<<< HEAD
         from: resendFrom,
         to: [email],
         subject: emailCopy.subject,
         html: emailCopy.html,
+=======
+        from: "BAG-INVENT <onboarding@resend.dev>",
+        to: [email],
+        subject: "Your BAG-INVENT Login Code",
+        html: `
+          <div style="font-family: Arial, sans-serif; max-width: 480px; margin: 0 auto; padding: 32px;">
+            <h2 style="color: #333; margin-bottom: 16px;">Your Verification Code</h2>
+            <p style="color: #666; margin-bottom: 24px;">Enter this code to complete your login:</p>
+            <div style="background: #f4f4f4; padding: 20px; border-radius: 8px; text-align: center; margin-bottom: 24px;">
+              <span style="font-size: 32px; font-weight: bold; letter-spacing: 8px; color: #333;">${code}</span>
+            </div>
+            <p style="color: #999; font-size: 13px;">This code expires in 5 minutes. If you didn't request this, please ignore this email.</p>
+          </div>
+        `,
+>>>>>>> d3b0dea0e894a87b4f42abd9e09c982def394129
       }),
     });
 
     if (!emailRes.ok) {
+<<<<<<< HEAD
       const errText = await getResendMessage(emailRes);
       console.error("Resend error:", errText);
       return new Response(JSON.stringify({ error: errText || "Failed to send email" }), {
@@ -152,5 +219,25 @@ Deno.serve(async (req: Request) => {
       status: 500,
       headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
+=======
+      const errText = await emailRes.text();
+      console.error("Resend error:", errText);
+      return new Response(
+        JSON.stringify({ error: "Failed to send email" }),
+        { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+      );
+    }
+
+    return new Response(
+      JSON.stringify({ success: true }),
+      { headers: { ...corsHeaders, "Content-Type": "application/json" } }
+    );
+  } catch (err) {
+    console.error("Error:", err);
+    return new Response(
+      JSON.stringify({ error: "Internal server error" }),
+      { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+    );
+>>>>>>> d3b0dea0e894a87b4f42abd9e09c982def394129
   }
 });

@@ -1,7 +1,10 @@
  import { useEffect, useState } from "react";
  import { User, Session } from "@supabase/supabase-js";
  import { supabase } from "@/integrations/supabase/client";
+<<<<<<< HEAD
  import { clearOtpSessionState } from "@/lib/authOtp";
+=======
+>>>>>>> d3b0dea0e894a87b4f42abd9e09c982def394129
  
  interface Profile {
    id: string;
@@ -37,7 +40,10 @@
            }, 0);
          } else {
            setProfile(null);
+<<<<<<< HEAD
            clearOtpSessionState();
+=======
+>>>>>>> d3b0dea0e894a87b4f42abd9e09c982def394129
          }
          
          setLoading(false);
@@ -60,7 +66,10 @@
              setLoading(false);
            });
        } else {
+<<<<<<< HEAD
          clearOtpSessionState();
+=======
+>>>>>>> d3b0dea0e894a87b4f42abd9e09c982def394129
          setLoading(false);
        }
      });
@@ -71,9 +80,16 @@
    }, []);
  
    const signOut = async () => {
+<<<<<<< HEAD
      clearOtpSessionState(user?.id);
+=======
+>>>>>>> d3b0dea0e894a87b4f42abd9e09c982def394129
      await supabase.auth.signOut();
    };
  
    return { user, session, profile, loading, signOut };
+<<<<<<< HEAD
  }
+=======
+ }
+>>>>>>> d3b0dea0e894a87b4f42abd9e09c982def394129
