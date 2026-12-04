@@ -723,7 +723,7 @@ export function buildDemandPlanningResult(args: {
 export const buildWasteAlerts = (products: Product[]): WasteAlert[] =>
   products
     .filter((product) => product.expiry_date && product.quantity > 0)
-    .map((product) => ({
+    .map((product): WasteAlert & { daysUntilExpiry: number } => ({
       daysUntilExpiry: getDaysUntil(product.expiry_date!),
       expiry: formatExpiryLabel(product.expiry_date!),
       product: product.name,

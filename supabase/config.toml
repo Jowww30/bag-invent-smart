@@ -1,8 +1,4 @@
-<<<<<<< HEAD
 project_id = "nskvusbzohkxgplvkhvx"
-=======
-project_id = "cbrtkjstshlvuvhetyyw"
->>>>>>> d3b0dea0e894a87b4f42abd9e09c982def394129
 
 [functions.send-otp]
 verify_jwt = false
@@ -10,22 +6,13 @@ verify_jwt = false
 [functions.verify-otp]
 verify_jwt = false
 
-<<<<<<< HEAD
 [functions.signup-with-otp]
 verify_jwt = false
 
 [auth.email]
 otp_length = 8
-=======
-[auth.email]
-otp_length = 6
->>>>>>> d3b0dea0e894a87b4f42abd9e09c982def394129
 otp_expiry = 300
 
 [auth.email.template.magic_link]
 subject = "Your verification code"
-<<<<<<< HEAD
 content_path = "./supabase/templates/otp.html"
-=======
-content_path = "./templates/otp.html"
->>>>>>> d3b0dea0e894a87b4f42abd9e09c982def394129

@@ -1,8 +1,5 @@
 import type { Config } from "tailwindcss";
-<<<<<<< HEAD
 import tailwindAnimate from "tailwindcss-animate";
-=======
->>>>>>> d3b0dea0e894a87b4f42abd9e09c982def394129
 
 export default {
   darkMode: ["class"],
@@ -122,9 +119,5 @@ export default {
       },
     },
   },
-<<<<<<< HEAD
   plugins: [tailwindAnimate],
-=======
-  plugins: [require("tailwindcss-animate")],
->>>>>>> d3b0dea0e894a87b4f42abd9e09c982def394129
 } satisfies Config;

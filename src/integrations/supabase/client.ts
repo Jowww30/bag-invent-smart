@@ -2,7 +2,6 @@
 import { createClient } from '@supabase/supabase-js';
 import type { Database } from './types';
 
-<<<<<<< HEAD
 const rawSupabaseUrl = import.meta.env.VITE_SUPABASE_URL?.trim() ?? '';
 const rawSupabasePublishableKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY?.trim() ?? '';
 
@@ -33,10 +32,6 @@ const SUPABASE_URL = isSupabaseConfigured
 const SUPABASE_PUBLISHABLE_KEY = isSupabaseConfigured
   ? rawSupabasePublishableKey
   : 'placeholder-publishable-key';
-=======
-const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
-const SUPABASE_PUBLISHABLE_KEY = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
->>>>>>> d3b0dea0e894a87b4f42abd9e09c982def394129
 
 // Import the supabase client like this:
 // import { supabase } from "@/integrations/supabase/client";
@@ -47,8 +42,4 @@ export const supabase = createClient<Database>(SUPABASE_URL, SUPABASE_PUBLISHABL
     persistSession: true,
     autoRefreshToken: true,
   }
-<<<<<<< HEAD
 });
-=======
-});
->>>>>>> d3b0dea0e894a87b4f42abd9e09c982def394129
